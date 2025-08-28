@@ -1,0 +1,67 @@
+// lib/subscription-client.ts
+// This file contains only the client-safe parts of subscription logic
+import { SubscriptionPlan, SubscriptionTier } from '@/types/subscription';
+
+// Define subscription tiers and their respective Stripe product IDs
+export const SUBSCRIPTION_PLANS: Record<SubscriptionTier, SubscriptionPlan> = {
+  FREE: {
+    id: 'free',
+    name: 'Free',
+    description: 'Basic access to the platform',
+    features: [
+      '1 Cover letter per month',
+      '1 Resume',
+      'Basic templates',
+      '2 ATS scans per month',
+      '1 Interview session',
+      'Standard support',
+    ],
+    limits: {
+      coverLetters: 1,
+      resumes: 1,
+      templates: 'basic',
+      atsScans: 2,
+      interviewSessions: 1,
+    },
+    price: {
+      monthly: 0,
+      quarterly: 0,
+      annually: 0,
+    },
+    stripePriceIds: {
+      monthly: '',
+      quarterly: '',
+      annually: '',
+    },
+  },
+  PRO: {
+    id: 'pro',
+    name: 'Pro',
+    description: 'Premium features for job seekers',
+    features: [
+      'Unlimited cover letters',
+      'Unlimited resumes',
+      'All templates',
+      'Unlimited ATS scans',
+      'Unlimited interview sessions',
+      'Priority support',
+    ],
+    limits: {
+      coverLetters: -1,
+      resumes: -1,
+      templates: 'all',
+      atsScans: -1,
+      interviewSessions: -1,
+    },
+    price: {
+      monthly: 20.00,
+      quarterly: 0,
+      annually: 100.00,
+    },
+    stripePriceIds: {
+  monthly: 'price_1RtXicBh2Msdef2rHNoQe5X1', 
+  quarterly: '',
+  annually: 'price_1RtWyHBh2Msdef2rWGr9VmwJ', 
+},
+  },
+};

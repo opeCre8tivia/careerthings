@@ -1,0 +1,179 @@
+import { Json } from './supabase';
+
+// Admin User Profile
+export interface AdminUser {
+  id: string;
+  email: string;
+  full_name: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  job_title: string | null;
+  is_admin: boolean;
+  created_at: string;
+  updated_at: string | null;
+  status: 'active' | 'suspended' | 'deleted';
+}
+
+// User for admin management
+export interface ManagedUser {
+  id: string;
+  email: string;
+  full_name: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  job_title: string | null;
+  location: string | null;
+  created_at: string;
+  updated_at: string | null;
+  onboarding_completed: boolean | null;
+  stripe_customer_id: string | null;
+  is_admin: boolean | null;
+  status: 'active' | 'suspended' | 'deleted';
+  // Additional profile fields
+  industry: string | null;
+  job_search_status: string | null;
+  current_role: string | null;
+  desired_role: string | null;
+  desired_industries: string[] | null;
+  experience_level: string | null;
+  professional_summary: string | null;
+}
+
+// Subscription information
+export interface Subscription {
+  id: string;
+  user_id: string;
+  plan_id: string;
+  status: string;
+  interval: string;
+  current_period_end: string;
+  current_period_start: string;
+  cancel_at_period_end: boolean;
+  created_at: string;
+  updated_at: string;
+  stripe_customer_id: string;
+  stripe_subscription_id: string;
+}
+
+// Subscription with user information joined
+export interface SubscriptionWithUser extends Subscription {
+  user: {
+    id: string;
+    email: string;
+    full_name: string | null;
+    first_name: string | null;
+    last_name: string | null;
+  };
+}
+
+// Invoice information
+export interface Invoice {
+  id: string;
+  user_id: string;
+  stripe_invoice_id: string;
+  stripe_subscription_id: string | null;
+  amount: number;
+  currency: string;
+  status: string;
+  description: string | null;
+  period_start: string | null;
+  period_end: string | null;
+  invoice_pdf: string | null;
+  created_at: string;
+  metadata: Json | null;
+}
+
+// Activity event for real-time monitoring
+export interface ActivityEvent {
+  id: string;
+  type: 'user_created' | 'cover_letter_created' | 'resume_created' | 'subscription_updated' | 
+        'ats_scan' | 'interview_session' | 'follow_up_email';
+  user_id: string;
+  user_email?: string;
+  details?: any;
+  timestamp: string;
+}
+
+// User activity for profile view
+export interface UserActivity {
+  type: string;
+  id: string;
+  date: string;
+  title: string;
+  details?: string;
+}
+
+// Dashboard statistics
+export interface DashboardStats {
+  userCount: number;
+  activeSubscriptions: number;
+  freeUsers: number;
+  proUsers: number;
+  businessUsers: number;
+  coverLettersCount: number;
+  resumesCount: number;
+  followUpEmailsCount: number;
+  atsScansCount: number;
+  interviewSessionsCount: number;
+}
+
+// Subscription statistics
+export interface SubscriptionStats {
+  total: number;
+  active: number;
+  canceled: number;
+  pastDue: number;
+  incomplete: number;
+  pro: number;
+  business: number;
+  monthly: number;
+  quarterly: number;
+  annually: number;
+  cancelAtPeriodEnd: number;
+  expiringNext7Days: number;
+  expiringNext30Days: number;
+  monthlyRevenue: number;
+  quarterlyRevenue: number;
+  annualRevenue: number;
+}
+
+// User statistics for user detail view
+export interface UserStats {
+  coverLettersCount: number;
+  resumesCount: number;
+  atsScansCount: number;
+  followUpEmailsCount: number;
+  interviewSessionsCount: number;
+  totalDocuments: number;
+  totalActivities: number;
+}
+
+// Admin API responses
+export interface UsersResponse {
+  users: ManagedUser[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface UserResponse {
+  user: ManagedUser;
+  subscription: Subscription | null;
+  stats: UserStats | null;
+}
+
+export interface SubscriptionsResponse {
+  subscriptions: SubscriptionWithUser[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  stats: SubscriptionStats;
+}
+
+export interface SubscriptionResponse {
+  subscription: SubscriptionWithUser;
+  stripeData: any | null;
+  invoices: Invoice[];
+}
